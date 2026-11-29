@@ -138,14 +138,14 @@ e dificuldade percebida. Shaker, Smith e Yannakakis
 (2016) discutem a utilização de visualizações do espaço
 expressivo e questionários para compreender diferentes
 aspectos da qualidade dos geradores. De maneira
-complementar, Summerville et al. (2018) investigam
+complementar, Summerville et al. (2017) investigam
 a relação entre métricas computacionais de fases
 de plataforma e avaliações humanas. Essas abordagens
 podem ser complementares: as métricas automatizadas
 permitem avaliar grandes quantidades de conteúdo,
 enquanto a avaliação humana contribui para compreender
 como os jogadores percebem e experimentam esse conteúdo
-\cite{ShakerSmithYannakakis2016,Summerville2018}.
+\cite{ShakerSmithYannakakis2016,Summerville2017}.
 
 Além das características de qualidade e diversidade,
 a avaliação de sistemas de geração pode considerar
@@ -383,7 +383,7 @@ representa uma solução candidata. A qualidade dessas
 soluções é estimada por uma função de aptidão, também
 denominada \textit{fitness}, que permite orientar o processo
 evolutivo em direção aos objetivos estabelecidos
-\cite{Goldberg1989,Mitchell1996,EibenSmith2003}.
+\cite{Goldberg1989,Mitchell1996,EibenSmith2003,ElShorbagy2026}.
 
 De maneira geral, o processo começa com a criação de uma
 população inicial de soluções candidatas. Em seguida,
@@ -395,7 +395,7 @@ podem compor uma nova população. Esse processo ocorre
 ao longo de sucessivas gerações e é encerrado quando
 um critério de parada é atingido, como um número máximo
 de gerações ou a obtenção de uma solução que satisfaça
-determinada condição \cite{Goldberg1989,EibenSmith2003}.
+determinada condição \cite{Goldberg1989,EibenSmith2003,ElShorbagy2026}.
 
 A aplicação desses algoritmos depende de diferentes
 elementos, entre os quais se destacam a representação
@@ -582,6 +582,31 @@ elementos determinam características importantes
 do funcionamento do gerador e ajudam a compreender
 tanto suas possibilidades quanto suas limitações.
 
+\section{Busca em Largura e Verificação de Completabilidade}
+
+A busca em largura, conhecida pela sigla BFS
+(\textit{Breadth-First Search}), é um algoritmo de
+exploração de grafos que visita os vértices em níveis
+sucessivos a partir de um vértice inicial. Seu
+funcionamento utiliza uma estrutura de dados do tipo
+fila, permitindo explorar os vértices alcançáveis
+de maneira progressiva \cite{Cormen2022}.
+
+No contexto dos jogos de plataforma 2D, essa técnica
+pode ser empregada na verificação de completabilidade
+das fases. Os vértices representam os possíveis estados
+do personagem, enquanto as arestas correspondem às
+transições resultantes das ações de movimentação e
+salto, considerando as regras e a física do jogo.
+
+Entretanto, a exploração do espaço de estados pode
+apresentar elevado custo computacional. A utilização
+de discretizações e limites de busca pode reduzir
+esse custo, mas também restringir a identificação
+de soluções existentes. Dessa forma, a ausência de
+uma solução encontrada não implica necessariamente
+que a fase seja impossível de completar.
+
 \section{Trabalhos Relacionados}
 \label{sec:trabalhos-relacionados}
 
@@ -705,7 +730,28 @@ avaliações humanas, enquanto esta pesquisa pretende comparar
 três estratégias de geração procedural em um protótipo próprio.
 As métricas serão utilizadas para analisar os conteúdos
 produzidos, em conjunto com a verificação de completabilidade 
-e a avaliação dos participantes.
+e a avaliação dos participantes \cite{Summerville2017}.
+
+Robinet (2025), no trabalho
+\textit{Towards a Celeste AI Framework: Agent-free
+Automated 2D Level Generation for Multidirectional
+Platformers}, investigam a geração procedural de
+fases para o jogo de plataforma 2D Celeste.
+A abordagem utiliza cadeias de Markov e procedimentos
+de pós-processamento para a construção dos conteúdos.
+O estudo também contempla a avaliação das fases
+com a participação de jogadores \cite{Robinet2025}.
+
+A contribuição desse trabalho para a presente
+pesquisa está na combinação de procedimentos
+computacionais de geração com a avaliação humana.
+Entretanto, enquanto os autores investigam uma
+abordagem específica aplicada ao jogo Celeste,
+este trabalho propõe comparar três estratégias
+de geração procedural em um mesmo protótipo de
+jogo de plataforma 2D, considerando critérios
+computacionais e aspectos da experiência dos
+jogadores.
 
 \subsection{Avaliação sistemática de geradores e benchmarks de PCG}
 
